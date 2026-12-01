@@ -1,0 +1,434 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package defencesystem;
+
+import java.awt.event.ActionEvent;
+
+/**
+ *
+ * @author Acer
+ */
+public class Submarine extends SuperDefence  {
+
+    //submarine window ekta maincontroller reference eka laba denwa...
+    private MainController mainController;
+    
+    
+    /**
+     * Creates new form Helicopter
+     */
+    public Submarine() {
+        initComponents();
+        setTitle("Submarine");
+        setSize(807, 459);
+        setResizable(false);
+        setLocationRelativeTo(null);
+        
+        SUCheckBox.addActionListener(new java.awt.event.ActionListener(){
+           
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                if(mainController != null){
+                    mainController.setSubmarinePosition(SUCheckBox.isSelected());
+                }
+            }
+        });
+        
+        //Solider Spinner eken msg yanwa...
+        SuSoldierSpinner.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent e) {
+                int soldierCount = (int) SuSoldierSpinner.getValue();
+                
+                if(mainController != null){
+                    mainController.bordcastUniteUpdate( "Submarine Soldier Count : " + soldierCount);
+                }
+            }
+        });
+        
+        
+        //missile operation btn active kirima....
+        SuMisslieOperationbtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                
+                int ammoCount = (int)SuAmmoSpinner.getValue();
+                
+                if(ammoCount > 0){
+                    ammoCount--;
+                    
+                    SuAmmoSpinner.setValue(ammoCount);
+                    
+                    if(mainController != null){
+                        mainController.bordcastUniteUpdate("Submarine Missile Operation - Ammo Count : " + ammoCount);  
+                    }
+                    
+                }else{
+                    SuTextArea.append("No Ammo Available!\n");
+                }
+            }
+        });
+        
+        
+        //slider ekta values danwaa..
+        EnergySlider.setMinimum(0);
+        EnergySlider.setMaximum(100);
+        
+        EnergySlider.setMajorTickSpacing(25);
+        EnergySlider.setMinorTickSpacing(5);
+        
+        EnergySlider.setPaintLabels(true);
+        EnergySlider.setPaintTicks(true);
+        
+        EnergySlider.addChangeListener(new javax.swing.event.ChangeListener() {
+           
+            public void stateChanged(javax.swing.event.ChangeEvent e) {
+                int energy = EnergySlider.getValue();
+               if(mainController != null){
+                    mainController.bordcastUniteUpdate("Submarine Energy Level : " + energy + "%" );
+                }
+            }
+        });
+        
+        
+         //slider ekta values danwaa..
+        OxigenSlider.setMinimum(0);
+        OxigenSlider.setMaximum(100);
+        
+        OxigenSlider.setMajorTickSpacing(25);
+        OxigenSlider.setMinorTickSpacing(5);
+        
+        OxigenSlider.setPaintLabels(true);
+        OxigenSlider.setPaintTicks(true);
+        
+        OxigenSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+           
+            public void stateChanged(javax.swing.event.ChangeEvent e) {
+                 int oxygen = OxigenSlider.getValue();
+                 
+                 if(mainController != null){
+                    mainController.bordcastUniteUpdate("Submarine Oxygen Level : " + oxygen + "%");
+                    
+                }
+            }
+        });
+        
+        
+        
+        
+    }
+    
+    
+    
+    public void setMainController(MainController mainController){
+        this.mainController = mainController;
+    }
+
+    
+    
+    //submarine window eke label eka wenas karnwa...
+    public void updateAreaLabel(String area){
+        SuAreaLabel.setText(area);
+    } 
+    
+    
+    // Main Controller eken ena message receive karanawa
+    public void receiveMessage(String message){
+        SuTextArea.append("Main Controller : " + message + "\n");
+    }
+    
+    
+    // Main Controller eken ena message receive karanawa
+    public void receiveMessage1(String message){
+        SuTextArea.append(message + "\n");
+    }
+    
+    
+    //Strength eke values slider eken pennanwa......
+    public void updateStrength(Strength strength){
+        SuTextArea.append("Defence Strength : " + strength + "\n");
+    }
+    
+    
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        SuAreaLabel = new javax.swing.JLabel();
+        SuShootbtn = new javax.swing.JButton();
+        SuMisslieOperationbtn = new javax.swing.JButton();
+        SuLaserOperationbtn = new javax.swing.JButton();
+        SUCheckBox = new javax.swing.JCheckBox();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        SuTextArea = new javax.swing.JTextArea();
+        SuTextField = new javax.swing.JTextField();
+        Suendbtn2 = new javax.swing.JButton();
+        TaSoldierLbl = new javax.swing.JLabel();
+        TaAmmoLbl = new javax.swing.JLabel();
+        SuSoldierSpinner = new javax.swing.JSpinner();
+        SuAmmoSpinner = new javax.swing.JSpinner();
+        EnergySlider = new javax.swing.JSlider();
+        OxigenSlider = new javax.swing.JSlider();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(102, 102, 102));
+
+        SuAreaLabel.setFont(new java.awt.Font("sansserif", 1, 12)); // NOI18N
+        SuAreaLabel.setText("Area Not Cleared");
+        SuAreaLabel.addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
+                SuAreaLabelAncestorAdded(evt);
+            }
+            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
+            }
+            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+            }
+        });
+
+        SuShootbtn.setText("Shoot");
+        SuShootbtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SuShootbtnActionPerformed(evt);
+            }
+        });
+
+        SuMisslieOperationbtn.setText("Misslie Operation");
+
+        SuLaserOperationbtn.setText("Laser Operation");
+        SuLaserOperationbtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SuLaserOperationbtnActionPerformed(evt);
+            }
+        });
+
+        SUCheckBox.setText("Position");
+        SUCheckBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SUCheckBoxActionPerformed(evt);
+            }
+        });
+
+        SuTextArea.setColumns(20);
+        SuTextArea.setRows(5);
+        jScrollPane1.setViewportView(SuTextArea);
+
+        Suendbtn2.setText("Send");
+        Suendbtn2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Suendbtn2ActionPerformed(evt);
+            }
+        });
+
+        TaSoldierLbl.setText("Soldier Count");
+
+        TaAmmoLbl.setText("Ammo Count");
+
+        EnergySlider.setOrientation(javax.swing.JSlider.VERTICAL);
+
+        OxigenSlider.setOrientation(javax.swing.JSlider.VERTICAL);
+
+        jLabel1.setText("Oxigen");
+
+        jLabel2.setText("Energy");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(12, 12, 12)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addComponent(SuLaserOperationbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(SuShootbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(SuMisslieOperationbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(SuAreaLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(97, 97, 97)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(TaAmmoLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(SuAmmoSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(TaSoldierLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(SuSoldierSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jScrollPane1)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(SuTextField)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(Suendbtn2, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addGap(0, 105, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(SUCheckBox, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(46, 46, 46)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(EnergySlider, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(44, 44, 44)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(OxigenSlider, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(40, 40, 40)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(TaSoldierLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(SuSoldierSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(TaAmmoLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(SuAmmoSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(SUCheckBox, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addComponent(SuAreaLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(48, 48, 48)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(SuMisslieOperationbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(SuShootbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(SuLaserOperationbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 43, Short.MAX_VALUE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(SuTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Suendbtn2)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(EnergySlider, javax.swing.GroupLayout.PREFERRED_SIZE, 310, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(OxigenSlider, javax.swing.GroupLayout.PREFERRED_SIZE, 310, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(35, 35, 35))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void SuShootbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SuShootbtnActionPerformed
+       
+        if(mainController != null){
+            mainController.bordcastUniteUpdate("Submarine : Fired!");
+            
+        }
+    }//GEN-LAST:event_SuShootbtnActionPerformed
+
+    private void SuAreaLabelAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_SuAreaLabelAncestorAdded
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SuAreaLabelAncestorAdded
+
+    private void Suendbtn2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Suendbtn2ActionPerformed
+        //user type karpu msg ek gannwa...
+        String message = SuTextField.getText();
+        
+        //msg ek main ekt danwa...
+        if(!message.isEmpty()){
+            if(mainController != null){
+                mainController.reciveSubmarineMessage(message);
+                SuTextField.setText("");
+            }
+        }
+    }//GEN-LAST:event_Suendbtn2ActionPerformed
+
+    private void SUCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SUCheckBoxActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SUCheckBoxActionPerformed
+
+    private void SuLaserOperationbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SuLaserOperationbtnActionPerformed
+         
+        if(mainController != null){
+            mainController.bordcastUniteUpdate("Submarine : Laser Activated!\n");
+        }
+    }//GEN-LAST:event_SuLaserOperationbtnActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(Submarine.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(Submarine.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(Submarine.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(Submarine.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new Submarine().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JSlider EnergySlider;
+    private javax.swing.JSlider OxigenSlider;
+    private javax.swing.JCheckBox SUCheckBox;
+    private javax.swing.JSpinner SuAmmoSpinner;
+    private javax.swing.JLabel SuAreaLabel;
+    private javax.swing.JButton SuLaserOperationbtn;
+    private javax.swing.JButton SuMisslieOperationbtn;
+    private javax.swing.JButton SuShootbtn;
+    private javax.swing.JSpinner SuSoldierSpinner;
+    private javax.swing.JTextArea SuTextArea;
+    private javax.swing.JTextField SuTextField;
+    private javax.swing.JButton Suendbtn2;
+    private javax.swing.JLabel TaAmmoLbl;
+    private javax.swing.JLabel TaSoldierLbl;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    // End of variables declaration//GEN-END:variables
+}
